@@ -1,0 +1,24 @@
+
+> eventledger@0.1.0 bench
+> node test/benchmark.ts
+
+{
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "syntheticEvents": 5000,
+  "storage": "temporary disk SQLite WAL, single process",
+  "ingestMs": 566.8,
+  "ingestPerSecond": 8822.1,
+  "p50IngestMs": 0.083,
+  "p95IngestMs": 0.163,
+  "delivered": 5001,
+  "deliveryMs": 2200.4,
+  "reconciliationMs": 13.71,
+  "healthy": true,
+  "net": 0,
+  "available": 0
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="EventLedger synthetic usage-credit ledger and event operations console.">
+<title>EventLedger | Operations</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="brandmark" aria-hidden="true">▤</span><div>EventLedger<small>Credit infrastructure</small></div></div>
+  <div class="badge"><i></i> SYNTHETIC LAB</div>
+  <label for="tenant">WORKSPACE</label><select id="tenant"><option value="northstar">Northstar Labs</option><option value="orbit">Orbit Systems</option></select>
+  <label for="role">ACCESS LEVEL</label><select id="role"><option value="admin">Administrator</option><option value="operator">Operator</option><option value="viewer">Read-only viewer</option></select>
+  <nav aria-label="Sections"><a href="#overview">Overview</a><a href="#simulator">Event simulator</a><a href="#events">Event stream</a><a href="#audit">Audit timeline</a></nav>
+  <p class="sidecopy">Immutable entries. Replay-safe delivery. Every credit accounted for.</p>
+</aside>
+<main id="main">
+<header><div><div class="eyebrow">OPERATIONS / OVERVIEW</div><h1>Ledger command center<span>.</span></h1><p>Monitor synthetic credit usage, delivery health and financial invariants in one workspace.</p></div><div class="header-actions"><button id="export" class="secondary">Export CSV</button><button id="refresh" class="secondary">Refresh</button></div></header>
+<div id="status" role="status" aria-live="polite"></div>
+<section id="overview" aria-label="Ledger summary"><div class="metricgrid">
+  <article class="metric primary"><div>AVAILABLE CREDITS</div><strong id="available">—</strong><span>Prepaid synthetic balance</span></article>
+  <article class="metric"><div>GRANTED / CONSUMED</div><strong id="volume">—</strong><span>Credits, lifetime</span></article>
+  <article class="metric"><div>EVENTS RECORDED</div><strong id="eventCount">—</strong><span>Idempotent intake</span></article>
+  <article class="metric"><div>LEDGER INVARIANT</div><strong id="health">—</strong><span id="healthText">Checking reconciliation</span></article>
+</div>
+<div class="split"><article class="panel"><div class="panel-head"><h2>Delivery pipeline</h2><span class="tag">Transactional outbox</span></div><div id="queue" class="queue"></div><button id="tick" class="secondary">Run delivery worker</button><p class="hint">Worker runs every second. Transient deliveries retry automatically; permanent failures become dead letters after three attempts.</p></article>
+<article class="panel"><div class="panel-head"><h2>Balance proof</h2><span class="tag">Double-entry</span></div><div id="proof"></div><div id="invariant" class="invariant"></div><p class="hint">Available + offset = 0. Every event requires two balanced postings and an outbox record.</p></article></div>
+</section>
+<section id="simulator" class="panel">
+<div class="panel-head"><h2>Event simulator</h2><span class="tag">Signed synthetic input</span></div><p>Send a grant or usage event. Reuse an ID with identical payload to prove deduplication; change its payload to see a conflict.</p>
+<form id="simulate"><div class="form-grid"><label>EVENT ID<input id="eventId" required maxlength="96" pattern="[A-Za-z0-9._:\-]+" placeholder="evt-001"></label><label>TYPE<select id="type"><option value="credit.consumed">Consume credits</option><option value="credit.granted">Grant credits</option></select></label><label>UNITS<input id="units" type="number" min="1" max="1000000" required value="50"></label><label>DELIVERY MODE<select id="delivery"><option value="ok">Normal</option><option value="transient">Transient outage</option><option value="fail">Persistent outage</option></select></label></div>
+<label>NOTE<input id="note" maxlength="240" placeholder="Synthetic API call"></label>
+<div class="form-actions"><button id="submit" type="submit">Ingest event</button><button id="newId" type="button" class="secondary">New event ID</button></div></form>
+</section>
+<section id="events" class="panel"><div class="panel-head"><h2>Event stream <small id="eventLabel"></small></h2><label class="inline">FILTER <select id="filter"><option value="all">All deliveries</option><option value="dead">Dead letters</option><option value="retry">Retrying</option><option value="delivered">Delivered</option></select></label></div><div class="table-scroll"><table><thead><tr><th>EVENT</th><th>UNITS</th><th>DELIVERY</th><th>ATTEMPTS</th><th>ACTION</th></tr></thead><tbody id="eventRows"></tbody></table></div></section>
+<section id="audit" class="panel"><div class="panel-head"><h2>Audit timeline</h2><span class="tag">Append-only</span></div><div id="auditRows"></div></section>
+<footer>EventLedger · Synthetic credits only · No real payment processing · Local demo identity</footer>
+</main></div>
+</body></html>

@@ -1,0 +1,22 @@
+
+> eventledger@0.1.0 test
+> node --test test/*.test.ts
+
+✔ atomic journals and duplicate idempotency, conflicting payload rejected (5.171764ms)
+✔ insufficient funds leaves no orphan journal or outbox (1.005741ms)
+✔ tenant scope, independent id space, roles and immutable SQL audit (3.408835ms)
+✔ signature rejects tampering, stale time, invalid tenant and invalid fields (1.339599ms)
+✔ persistent failure reaches dead letter, replay preserves journal, transient recovery (3.868167ms)
+✔ crash between downstream receipt and ack: lease expires, receipt dedups, stale worker fenced (1.60012ms)
+✔ reconciliation detects corrupted cached balance and missing receipt (1.936713ms)
+✔ CSV neutralizes formula prefixes (0.87546ms)
+✔ concurrent processes cannot double-spend or duplicate journal (223.868057ms)
+✔ HTTP integration: signed webhook, dedup, tenant isolation, roles, malformed request, UI assets (38.860842ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 440.295969
