@@ -12,3 +12,6 @@ jobs:
           node-version: '24'
       - run: npm test
       - run: npm run bench
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node test/browser-smoke.mjs

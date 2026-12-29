@@ -7,7 +7,7 @@ import { app } from '../src/server.ts';
 import { once } from 'node:events';
 import assert from 'node:assert/strict';
 const l=new Ledger();l.seed();const server=app(l);server.listen(0,'127.0.0.1');await once(server,'listening');
-const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
+const browser=await chromium.launch({...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {}),headless:true,args:['--no-sandbox']});
 try {
   const page=await browser.newPage({viewport:{width:1440,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&!m.text().includes('Failed to load resource'))errors.push(m.text());});
